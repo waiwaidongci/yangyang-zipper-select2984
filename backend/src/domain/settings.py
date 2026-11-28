@@ -33,6 +33,7 @@ SPEC = {
     "settings": SETTINGS,
     "modules": {
         "datasets": "拉伸批次台账", "runs": "测点预算与筛选", "results": "入选点位与批次验算", "reviews": "实验室复核",
+        "force": "成对力差校正、领单与复测工作流",
     },
     "limitation": "筛选与估计用于安排破坏试验复测。独立批误差反映当前批次，点位调整须由实验室复核。",
     "dataset_name": "20261125-旅行箱拉片拉伸台账.csv",

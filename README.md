@@ -36,6 +36,11 @@ PYTHONPATH=backend python3 -m src.domain.fixtures > /tmp/zipper-pull-test.csv
 | 结果 | `GET /api/runs/{id}` | 查询 `status`，完成后读取 `result`，失败时读取 `error` |
 | 复核 | `POST /api/runs/{id}/review` | `decision` 和 `note`，由管理员提交 |
 | 导出 | `GET /api/runs/{id}/export/{key}` | 签核通过后按结果表键下载 UTF-8 CSV |
+| 力差关系 | `POST /api/runs/{id}/force/relations` | 成对强弱、最小力差与复测成本，按总平方最小校正未领单估值 |
+| 力差校正 | `GET /api/runs/{id}/force/correction` | 分组、逐件基线/校正估值、锁定原因、暂挂组与最低成本复测建议 |
+| 领单 | `POST /api/runs/{id}/force/claims` | 待检件领单（重试幂等不新增单据），估值照原单固定并重算 |
+| 复测更正 | `POST /api/runs/{id}/force/retest` | 回填领单件实测，可带回确认关系；合组重算、恢复发单 |
+| 力差待检 | `GET /api/runs/{id}/force/queue`、`/queue/export` | 叠加校正估值、锁定与复测提示的待检清单及 CSV |
 | 审计 | `GET /api/audit` | 管理员查看导入、运行与复核事件 |
 
 ## 开发
